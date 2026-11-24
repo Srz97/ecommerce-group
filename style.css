@@ -92,7 +92,7 @@ input, select{
 }
 
 .products{
-    padding:40px;
+    padding:10px;
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
     gap:20px;
@@ -159,8 +159,8 @@ button{
 }
 
 footer{
-    background:#222;
-    color:white;
+    background:lightgray;
+    color:black;
     text-align:center;
     padding:20px;
     margin-top:40px;
@@ -212,6 +212,7 @@ footer{
         width: 100%;
     }
 }
+
 
 
 
