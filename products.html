@@ -32,17 +32,40 @@
                 <option value="">Sortera</option>
                 <option value="asc">Pris stigande</option>
                 <option value="desc">Pris fallande</option>
-
             </select>
 
+            <!--new input category filter-->        
+            <select id="categoryFilter">
+                <option value="">Alla kategorier</option>
+            </select>
+
+           
+
+
+  
+
     </section>
-    
+
+
+
     <section id="featured-products">
 
             <h2>Populära produkter</h2>
             <div id="featured-list"></div>
 
     </section>
+
+<!--create product form-->
+  <div class="create-product-card">
+    <h2>Skapa ny produkt</h2>
+    <form id="product-form">
+        <input type="text"id="title"placeholder="Produktnamn" required>
+        <input type="number"id="price" placeholder="Pris" required>
+        <input type="text"id="image"placeholder="Bild-URL"required>
+        <button type="submit"><b> Skapa produkt</b></button>
+    </form>
+  </div>
+
 
         <div id="products" class="products">
 

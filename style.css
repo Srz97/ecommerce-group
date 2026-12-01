@@ -167,6 +167,29 @@ footer{
 }
 
 
+.create-product-card {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: white;
+}
+
+.create-product-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.create-product-card input,
+.create-product-card button {
+    padding: 10px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
 @media(max-width:600px){
 
     header{

@@ -6,6 +6,8 @@ const productContainer = document.getElementById("products");
 
 const searchInput = document.getElementById("search");
 const sortSelect = document.getElementById("sort");
+const categoryFilter = document.getElementById("categoryFilter");
+
 
 let allProducts = [];
 
@@ -65,6 +67,44 @@ products.forEach(product=>{
 });
 
 }
+//category filter function
+async function loadCategories() {
+    const response = await fetch(
+        "https://dummyjson.com/products/categories"
+    );
+
+    const categories = await response.json();
+
+    categories.forEach(category => {
+        categoryFilter.innerHTML += `
+            <option value="${category.slug}">
+                ${category.name}
+            </option>
+        `;
+    });
+}
+
+loadCategories();
+//
+//
+//new input for category filter
+
+categoryFilter.addEventListener("change", ()=>{
+    let filteredProducts =
+        allProducts.filter(product =>
+            product.title.toLowerCase().includes(
+            searchInput.value.toLowerCase()
+        )
+);
+    if(categoryFilter.value){
+        filteredProducts = filteredProducts.filter(product =>
+            product.category === categoryFilter.value
+        );
+    }
+
+    sortProducts(filteredProducts);
+});
+
 
 searchInput.addEventListener("input", ()=>{
 
@@ -93,6 +133,10 @@ sortSelect.addEventListener("change", ()=>{
 sortProducts(filteredProducts);
 
 });
+
+
+
+
 
 function sortProducts(products){
 
