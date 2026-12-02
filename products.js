@@ -61,6 +61,9 @@ async function createProduct(event) {
     <p>${product.description}</p>
     <p class="price">${product.price}$</p>
 
+    <button onclick="updateProduct(${product.id})">Redigera</button>
+    <button onclick="deleteProduct(${product.id})">Ta bort</button>
+
     <button type="button" class="cart-button" data-id="${product.id}">
       Lägg i varukorg <span aria-hidden="true">🛒</span>
     </button>
@@ -75,7 +78,6 @@ async function createProduct(event) {
 
 });
 
-//
 
 //new input for updating a product
 async function updateProduct(id) {
@@ -186,8 +188,6 @@ function displayProducts(products) {
     <button onclick="addFavorite(${product.id})">Favorit</button>
     <button onclick="addToCart(${product.id})">Lägg i varukorg</button>
     <a href="product.html?id=${product.id}">Läs mer</a>
-    <button onclick="updateProduct(${product.id})">Redigera</button>
-    <button onclick="deleteProduct(${product.id})">Ta bort</button>
     </div>`;
 
     });
