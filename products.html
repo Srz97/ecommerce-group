@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <script src="products2.js" defer></script>
-    <title>Document</title>
+    <title>Produkter</title>
 </head>
 <body>
 
@@ -13,75 +13,63 @@
     <nav>
         <div class="logo">Store</div>
 
-            <!--assignment don't say to do hamburgermeny but should we put one?-->
         <div class="menu">
             <a href="index.html">Hem</a>
             <a href="products.html">Produkter</a>
             <a href="favorites.html">Favoriter</a>
             <a href="index-varukorg.html">Varukorg</a>
         </div>
-
     </nav>
-
 </header>
 
-    <section class="controls">
-            <input type="text"id="search"placeholder="Sök produkt...">
+<section class="controls">
+    <input type="text" id="search" placeholder="Sök produkt...">
 
-            <select id="sort">
-                <option value="">Sortera</option>
-                <option value="asc">Pris stigande</option>
-                <option value="desc">Pris fallande</option>
-            </select>
+    <select id="sort">
+        <option value="">Sortera</option>
+        <option value="asc">Pris stigande</option>
+        <option value="desc">Pris fallande</option>
+    </select>
 
-            <!--new input category filter-->        
-            <select id="categoryFilter">
-                <option value="">Alla kategorier</option>
-            </select>
+    <select id="categoryFilter">
+        <option value="">Alla kategorier</option>
+    </select>
+</section>
 
-           
+<section id="featured-products">
+    <h2>Populära produkter</h2>
+    <div id="featured-list"></div>
+</section>
 
-
-  
-
-    </section>
-
-
-
-    <section id="featured-products">
-
-            <h2>Populära produkter</h2>
-            <div id="featured-list"></div>
-
-    </section>
-
-<!--create product form-->
-  <div class="create-product-card">
+<div class="create-product-card">
     <h2>Skapa ny produkt</h2>
+
     <form id="product-form">
-        <input type="text"id="title"placeholder="Produktnamn" required>
-        <input type="number"id="price" placeholder="Pris" required>
-        <input type="text"id="image"placeholder="Bild-URL"required>
-        <button type="submit"><b> Skapa produkt</b></button>
+        <input type="text" id="title" placeholder="Produktnamn" required>
+
+        <input type="number" id="price" placeholder="Pris"
+               min="0" step="0.01" required>
+
+        <label for="description">Beskrivning</label>
+        <textarea id="description" rows="3"
+                  placeholder="Beskriv produkten"></textarea>
+
+        <label for="image">Välj bild</label>
+        <input type="file" id="image" accept="image/*">
+
+        <button type="submit"><b>Skapa produkt</b></button>
     </form>
-  </div>
+</div>
 
+<div id="products" class="products">
+    <p class="loading">Laddar produkter...</p>
+</div>
 
-        <div id="products" class="products">
+<div id="products-container"></div>
 
-            <p class="loading">Laddar produkter...</p>
+<footer class="site-footer">
+    <p>&copy; 2026 Group 3 Store</p>
+</footer>
 
-        </div>
-
-
-
-    <div id="products-container"></div>
-    
-       <footer class="site-footer">
-        <p>&copy; 2026 Group 3 Store</p>
-    </footer>
-
-
-    
 </body>
 </html>
